@@ -4,6 +4,8 @@
 
 DACP (Data Access and Collaboration Protocol) defines data access and computation collaboration between clients, data nodes, and coordination nodes. This implementation builds on Apache Arrow Flight: Flight supplies transport, while DACP specifies naming, metadata, read semantics, operator steps, identity, authorization, and collaboration. DACP is this project's protocol design, rather than a separate Apache Arrow standard.
 
+The [DACP Protocol Specification](protocol-specification.md) defines the interoperable message formats and execution lifecycle.
+
 ## Data and computation model
 
 Servers organize data into Datasets and describe accessible objects as Items. Clients inspect metadata and advertised capabilities before selecting a view. `bytes` exposes byte content; `records` exposes batches with an Arrow schema. Format and view describe storage representation and access capability separately; clients must not infer supported reads solely from filename extensions. Plugins should explicitly describe scientific groups, tables, and multidimensional variables rather than silently flattening them into records.
@@ -23,7 +25,7 @@ A job contains steps. A step's `id` identifies dependency references; its `title
 | Operator repository search, versions, and artifact downloads | HTTP/HTTPS |
 | Read-only Union management dashboard | HTTP for status and history; it does not authorize computation submission |
 
-The shared Union transport module limits JSON messages to 1 MiB. For exact actions, tickets, and fields, see the [Union protocol](union.md), [technical reference](reference.md), `proto/dacp.proto`, and `dacp-union-protocol`. The operator process port framing protocol is an executor interface, described in the [operator stream contract](https://github.com/rdcn-link/xstream-codex/blob/main/docs/operator-streams.md), rather than the client Flight interface.
+The shared Union transport module limits JSON messages to 1 MiB. For exact actions, tickets, and fields, see the [Union protocol](union.md), [technical reference](reference.md), `proto/dacp.proto`, and `dacp-union-protocol`. Job exchanges carry execution frames inside Arrow batches. The [protocol specification](protocol-specification.md#6-execution-stream-encoding) defines the Flight envelope. The [operator stream contract](https://github.com/rdcn-link/xstream-codex/blob/main/docs/operator-streams.md) defines the executor process interface.
 
 DACP and its optional XStream connector share `xstream-dacp-protocol` for Flight client connections, certificates, traffic accounting and Arrow view transport. `dacp-union-protocol` adds Union service messages and routing. XStream's generic execution API and engine do not depend on either transport module.
 

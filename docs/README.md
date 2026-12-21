@@ -59,6 +59,7 @@ Use the User guide for connections, data access and Jobs; the Operations guide f
 
 ## Development guide · Protocol and reference
 
+- [DACP Protocol Specification](protocol-specification.md)
 - [DACP protocol](protocol.md)
 - [Union collaboration protocol](union.md)
 - [Union transport API](../dacp-union-protocol/README.md)

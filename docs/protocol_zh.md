@@ -4,6 +4,8 @@
 
 DACP（Data Access and Collaboration Protocol，数据访问与协作协议）定义客户端、数据节点和协作调度节点之间的数据访问与计算协作约定。本项目实现建立在 Apache Arrow Flight 之上：Flight 提供传输机制，DACP 规定数据命名、元数据、读取语义、算子任务、身份授权和跨节点协作行为。DACP 是本项目的协议设计，并非 Apache Arrow 的独立标准。
 
+[DACP 协议规范](protocol-specification_zh.md)定义了互操作所需的消息格式和执行生命周期。
+
 ## 数据与计算模型
 
 服务器通过 Dataset 组织数据，通过 Item 描述可访问的对象。客户端先浏览元数据与服务器公布的能力，再选择读取视图。`bytes` 提供字节内容，`records` 提供具有 Arrow schema 的记录批次。文件格式与读取视图分别描述存储表示和访问能力；客户端不能仅凭文件后缀推断读取方式。组、表和多维变量等科学数据结构应由插件显式描述，不应隐式展开为记录。
@@ -23,7 +25,7 @@ DACP（Data Access and Collaboration Protocol，数据访问与协作协议）�
 | 算子仓库搜索、版本与制品下载 | HTTP/HTTPS |
 | Union 管理只读看板 | HTTP；查询运行状态及历史，不能据此提交计算任务 |
 
-Union 的共享传输模块对 JSON 消息实施 1 MiB 上限。具体动作、ticket 和字段以 [Union 协议](union_zh.md)、[技术参考](reference_zh.md)、`proto/dacp.proto` 和 `dacp-union-protocol` 实现为准。算子进程的端口帧协议属于执行器接口，见[算子流契约](https://github.com/rdcn-link/xstream-codex/blob/main/docs/operator-streams_zh.md)，不等同于客户端 Flight 接口。
+Union 的共享传输模块对 JSON 消息实施 1 MiB 上限。具体动作、ticket 和字段以 [Union 协议](union_zh.md)、[技术参考](reference_zh.md)、`proto/dacp.proto` 和 `dacp-union-protocol` 实现为准。Job 交换在 Arrow 批次内承载执行帧。[协议规范](protocol-specification_zh.md#6-执行流编码)定义 Flight 封装，[算子流契约](https://github.com/rdcn-link/xstream-codex/blob/main/docs/operator-streams_zh.md)定义执行器进程接口。
 
 DACP 与其可选 XStream 连接器共用 `xstream-dacp-protocol` 中的 Flight 客户端连接、证书、流量统计和 Arrow 视图传输实现。`dacp-union-protocol` 补充 Union 服务消息与路由。XStream 的通用执行 API 和引擎不依赖这两个传输模块。
 

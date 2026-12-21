@@ -59,6 +59,7 @@
 
 ## 开发指南 · 协议与参考
 
+- [DACP 协议规范](protocol-specification_zh.md)
 - [DACP 协议](protocol_zh.md)
 - [单 Union 协作协议](union_zh.md)
 - [Union 传输协议模块](../dacp-union-protocol/README_zh.md)
